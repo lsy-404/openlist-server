@@ -16,6 +16,7 @@ import (
 	"github.com/OpenListTeam/OpenList/v4/internal/conf"
 	"github.com/OpenListTeam/OpenList/v4/internal/db"
 	"github.com/OpenListTeam/OpenList/v4/internal/model"
+	"github.com/OpenListTeam/OpenList/v4/internal/oidcflow"
 	"github.com/OpenListTeam/OpenList/v4/internal/setting"
 	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
 	"github.com/OpenListTeam/OpenList/v4/pkg/utils/random"
@@ -42,6 +43,8 @@ type ssoBindingClaims struct {
 	SsoID         string `json:"sso_id,omitempty"`
 	jwt.RegisteredClaims
 }
+
+var oidcTransactions oidcflow.Store
 
 var stateCache = cache.NewMemCache[string](cache.WithShards[string](stateLength))
 
@@ -98,7 +101,7 @@ func generateSSOBindingToken(c *gin.Context, purpose, ssoID string) (string, err
 		c.SetCookie(
 			ssoBindingCookie,
 			session,
-			int((stateExpire+ssoBindingExpire).Seconds()),
+			int((stateExpire + ssoBindingExpire).Seconds()),
 			path.Join(conf.URL.Path, "/api"),
 			"",
 			strings.HasPrefix(common.GetApiUrl(c), "https://"),
@@ -236,10 +239,14 @@ func SSOLoginRedirect(c *gin.Context) {
 			common.ErrorStrResp(c, err.Error(), 400)
 			return
 		}
-		if bindingState == "" {
-			bindingState = generateState(clientId, c.ClientIP())
+		if !utils.SliceContains([]string{"get_sso_id", "sso_get_token"}, method) {
+			common.ErrorStrResp(c, "invalid request", 400)
+			return
 		}
-		c.Redirect(http.StatusFound, oauth2Config.AuthCodeURL(bindingState))
+		state, tx := oidcTransactions.Create(clientId, method, bindingState)
+		c.SetSameSite(http.SameSiteLaxMode)
+		c.SetCookie("openlist_oidc_"+state, tx.Session, int(stateExpire.Seconds()), path.Join(conf.URL.Path, "/api/auth"), "", true, true)
+		c.Redirect(http.StatusFound, oauth2Config.AuthCodeURL(state, oauth2.S256ChallengeOption(tx.Verifier), oauth2.SetAuthURLParam("nonce", tx.Nonce)))
 		return
 	default:
 		common.ErrorStrResp(c, "invalid platform", 400)
@@ -338,16 +345,26 @@ func OIDCLoginCallback(c *gin.Context) {
 		common.ErrorResp(c, err, 400)
 		return
 	}
-	if method == "get_sso_id" {
-		if _, err := parseSSOBindingToken(c, c.Query("state"), ssoBindingStatePurpose); err != nil {
-			common.ErrorStrResp(c, "incorrect or expired state parameter", 400)
-			return
-		}
-	} else if !verifyState(clientId, c.ClientIP(), c.Query("state")) {
+	state := c.Query("state")
+	session, err := c.Cookie("openlist_oidc_" + state)
+	if err != nil {
 		common.ErrorStrResp(c, "incorrect or expired state parameter", 400)
 		return
 	}
-	oauth2Token, err := oauth2Config.Exchange(c, c.Query("code"))
+	tx, ok := oidcTransactions.Consume(state, clientId, method, session)
+	if !ok {
+		common.ErrorStrResp(c, "incorrect or expired state parameter", 400)
+		return
+	}
+	c.SetSameSite(http.SameSiteLaxMode)
+	c.SetCookie("openlist_oidc_"+state, "", -1, path.Join(conf.URL.Path, "/api/auth"), "", true, true)
+	if method == "get_sso_id" {
+		if _, err := parseSSOBindingToken(c, tx.BindingState, ssoBindingStatePurpose); err != nil {
+			common.ErrorStrResp(c, "incorrect or expired state parameter", 400)
+			return
+		}
+	}
+	oauth2Token, err := oauth2Config.Exchange(c, c.Query("code"), oauth2.VerifierOption(tx.Verifier))
 	if err != nil {
 		common.ErrorResp(c, err, 400)
 		return
@@ -360,9 +377,13 @@ func OIDCLoginCallback(c *gin.Context) {
 	verifier := provider.Verifier(&oidc.Config{
 		ClientID: clientId,
 	})
-	_, err = verifier.Verify(c, rawIDToken)
+	idToken, err := verifier.Verify(c, rawIDToken)
 	if err != nil {
 		common.ErrorResp(c, err, 400)
+		return
+	}
+	if idToken.Nonce != tx.Nonce {
+		common.ErrorStrResp(c, "invalid ID token nonce", 400)
 		return
 	}
 	payload, err := parseJWT(rawIDToken)
