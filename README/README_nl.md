@@ -173,4 +173,4 @@ Dank aan deze geweldige mensen:
 
 [![Contributors](https://contrib.rocks/image?repo=OpenListTeam/OpenList)](https://github.com/OpenListTeam/OpenList/graphs/contributors)
 
-Separately licensed original work by this repository’s owner is covered by [AGPLNC-1.0](../LICENSE). [Upstream AGPL terms](../LICENSE.upstream) continue to apply to upstream code and its covered derivatives.
+Separately licensed original work by this repository’s owner is covered by [AGPL-3.0 NC](../LICENSE). [Upstream AGPL terms](../LICENSE.upstream) continue to apply to upstream code and its covered derivatives.
