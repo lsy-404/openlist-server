@@ -18,7 +18,7 @@
 
 - [贡献指南](../CONTRIBUTING.md)
 - [行为准则](../CODE_OF_CONDUCT.md)
-- [许可证](../LICENSE)
+- [许可证](../LICENSE.upstream)
 
 ## 免责声明
 
@@ -157,7 +157,7 @@ OpenList 是一个由 OpenList 团队独立维护的开源项目，遵循 AGPL-3
 - 本软件按“原样”提供，不附带任何明示或暗示的担保，包括但不限于适销性或特定用途的适用性。
 - 维护者不对因使用或无法使用本软件而导致的任何直接或间接损失负责。
 - 您需自行承担使用本软件的所有风险，包括但不限于账号被封、下载限速等。
-- 本项目遵循 [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.txt) 许可证，详情请参见 [LICENSE](../LICENSE) 文件。
+- 本项目遵循 [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.txt) 许可证，详情请参见 [LICENSE](../LICENSE.upstream) 文件。
 
 ## 联系我们
 
@@ -172,3 +172,5 @@ OpenList 是一个由 OpenList 团队独立维护的开源项目，遵循 AGPL-3
 感谢这些优秀的人：
 
 [![Contributors](https://contrib.rocks/image?repo=OpenListTeam/OpenList)](https://github.com/OpenListTeam/OpenList/graphs/contributors)
+
+Separately licensed original work by this repository’s owner is covered by [AGPLNC-1.0](../LICENSE). [Upstream AGPL terms](../LICENSE.upstream) continue to apply to upstream code and its covered derivatives.

@@ -18,7 +18,7 @@
 
 - [Bijdragen](../CONTRIBUTING.md)
 - [Gedragscode](../CODE_OF_CONDUCT.md)
-- [Licentie](../LICENSE)
+- [Licentie](../LICENSE.upstream)
 
 ## Disclaimer
 
@@ -157,7 +157,7 @@ Dank aan de volgende donateurs voor hun steun:
 - De software wordt geleverd "zoals deze is", zonder enige vorm van garantie, expliciet of impliciet, inclusief maar niet beperkt tot garanties van verkoopbaarheid of geschiktheid voor een bepaald doel.
 - De beheerders zijn niet aansprakelijk voor enige directe of indirecte schade die voortvloeit uit het gebruik van of het onvermogen om deze software te gebruiken.
 - U bent zelf verantwoordelijk voor alle risico's die gepaard gaan met het gebruik van deze software, inclusief maar niet beperkt tot accountblokkades of downloadbeperkingen.
-- Dit project valt onder de [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.txt) licentie. Zie het [LICENSE](../LICENSE) bestand voor details.
+- Dit project valt onder de [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.txt) licentie. Zie het [LICENSE](../LICENSE.upstream) bestand voor details.
 
 ## Contact
 
@@ -172,3 +172,5 @@ Wij danken de auteur [Xhofe](https://github.com/Xhofe) van het originele project
 Dank aan deze geweldige mensen:
 
 [![Contributors](https://contrib.rocks/image?repo=OpenListTeam/OpenList)](https://github.com/OpenListTeam/OpenList/graphs/contributors)
+
+Separately licensed original work by this repository’s owner is covered by [AGPLNC-1.0](../LICENSE). [Upstream AGPL terms](../LICENSE.upstream) continue to apply to upstream code and its covered derivatives.

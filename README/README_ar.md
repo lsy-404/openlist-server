@@ -18,7 +18,7 @@
 
 - [Contributing](../CONTRIBUTING.md)
 - [CODE OF CONDUCT](../CODE_OF_CONDUCT.md)
-- [LICENSE](../LICENSE)
+- [LICENSE](../LICENSE.upstream)
 
 ## إخلاء المسؤولية
 
@@ -134,3 +134,5 @@ OpenList is open-source software licensed under the [AGPL-3.0](https://www.gnu.o
 We sincerely thank [Xhofe](https://github.com/Xhofe), author of the original project [AlistGo/alist](https://github.com/AlistGo/alist), and all other contributors.
 
 [![Contributors](https://contrib.rocks/image?repo=OpenListTeam/OpenList)](https://github.com/OpenListTeam/OpenList/graphs/contributors)
+
+Separately licensed original work by this repository’s owner is covered by [AGPLNC-1.0](../LICENSE). [Upstream AGPL terms](../LICENSE.upstream) continue to apply to upstream code and its covered derivatives.
