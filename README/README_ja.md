@@ -18,7 +18,7 @@
 
 - [コントリビュート](../CONTRIBUTING.md)
 - [行動規範](../CODE_OF_CONDUCT.md)
-- [ライセンス](../LICENSE.upstream)
+- [ライセンス](../LICENSE)
 
 ## 免責事項
 
@@ -157,7 +157,7 @@ OpenListプロジェクトへのご支援とご理解をありがとうござい
 - 本ソフトウェアは「現状有姿」で提供されており、商品性や特定目的への適合性を含むいかなる保証もありません。
 - 本ソフトウェアの使用または使用不能によるいかなる直接的・間接的損害についても、メンテナは責任を負いません。
 - 本ソフトウェアの利用に伴うすべてのリスク（アカウントの凍結やダウンロード速度制限などを含む）は、利用者自身が負うものとします。
-- 本プロジェクトは [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.txt) ライセンスに従います。詳細は [LICENSE](../LICENSE.upstream) ファイルをご覧ください。
+- 本プロジェクトは [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.txt) ライセンスに従います。詳細は [LICENSE](../LICENSE) ファイルをご覧ください。
 
 ## お問い合わせ
 
@@ -172,5 +172,3 @@ OpenListプロジェクトへのご支援とご理解をありがとうござい
 素晴らしい皆様に感謝します：
 
 [![Contributors](https://contrib.rocks/image?repo=OpenListTeam/OpenList)](https://github.com/OpenListTeam/OpenList/graphs/contributors)
-
-Separately licensed original work by this repository’s owner is covered by [AGPL-3.0 NC](../LICENSE). [Upstream AGPL terms](../LICENSE.upstream) continue to apply to upstream code and its covered derivatives.
